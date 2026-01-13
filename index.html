@@ -998,48 +998,51 @@
                     }
                 </style>
                 <div class="terminal-line" style="margin-top: 15px;">
-                    <span class="comment"># Let's Dive In! 🚀</span>
-                </div>
-                <div class="terminal-line" style="margin-top: 15px;">
-                    <span class="comment"># Available Methods:</span>
-                </div>
-                <div class="terminal-line" style="margin-top: 8px;">
-                    <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="about">about()</span>
-                    <span class="comment" style="margin-left: 25px;"># Learn about me 👤</span>
-                </div>
-                <div class="terminal-line">
-                    <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="education">education()</span>
-                    <span class="comment" style="margin-left: 15px;"># View educational background 🎓</span>
-                </div>
-                <div class="terminal-line">
-                    <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="experience">experience()</span>
-                    <span class="comment" style="margin-left: 14px;"># See work experience 💼</span>
-                </div>
-                <div class="terminal-line">
-                    <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="skills">skills()</span>
-                    <span class="comment" style="margin-left: 35px;"># Check technical skills 📊</span>
-                </div>
-                <div class="terminal-line">
-                    <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="projects">projects()</span>
-                    <span class="comment" style="margin-left: 25px;"># Explore my projects 🚀</span>
-                </div>
-                <div class="terminal-line">
-                    <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="contact">contact()</span>
-                    <span class="comment" style="margin-left: 28px;"># Get in touch 📧</span>
-                </div>
-                <div class="terminal-line">
-                    <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="all">display_all()</span>
-                    <span class="comment" style="margin-left: 18px;"># Show complete portfolio 📋</span>
-                </div>
-                <div class="terminal-line" style="margin-top: 8px;">
-                    <span class="comment"># Click on any method above to execute it! 💡</span>
-                </div>
-                <div class="terminal-line">
-                    <span class="comment"># Type 'clear' to clear the terminal 🗑️</span>
+                    <div id="initial-menu" style="display: none;">
+                        <div class="terminal-line" style="margin-top: 15px;">
+                            <span class="comment"># Let's Dive In! 🚀</span>
+                        </div>
+                        <div class="terminal-line" style="margin-top: 15px;">
+                            <span class="comment"># Available Methods:</span>
+                        </div>
+                        <div class="terminal-line" style="margin-top: 8px;">
+                            <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="about">about()</span>
+                            <span class="comment" style="margin-left: 25px;"># Learn about me 👤</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="education">education()</span>
+                            <span class="comment" style="margin-left: 15px;"># View educational background 🎓</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="experience">experience()</span>
+                            <span class="comment" style="margin-left: 14px;"># See work experience 💼</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="skills">skills()</span>
+                            <span class="comment" style="margin-left: 35px;"># Check technical skills 📊</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="projects">projects()</span>
+                            <span class="comment" style="margin-left: 25px;"># Explore my projects 🚀</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="contact">contact()</span>
+                            <span class="comment" style="margin-left: 28px;"># Get in touch 📧</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="all">display_all()</span>
+                            <span class="comment" style="margin-left: 18px;"># Show complete portfolio 📋</span>
+                        </div>
+                        <div class="terminal-line" style="margin-top: 8px;">
+                            <span class="comment"># Click on any method above to execute it! 💡</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="comment"># Type 'clear' to clear the terminal 🗑️</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div id="output"></div>
-                
+                <div id="output" ></div>
                 <div class="input-line">
                     <span class="prompt">>>> </span>
                     <input type="text" id="userInput" autofocus autocomplete="off" placeholder="Type a command such as 'about' or click above...">
@@ -1590,6 +1593,30 @@
                     }
                 });
             }
+
+            // Reveal the initial methods/menu when the typing animation ends
+            (function() {
+                function revealMenu() {
+                    const menu = document.getElementById('initial-menu');
+                    if (menu) {
+                        menu.style.display = 'block';
+                        const terminalBody = document.querySelector('.terminal-body');
+                        if (terminalBody) terminalBody.scrollTop = terminalBody.scrollHeight;
+                    }
+                }
+
+                const lastLine = document.querySelector('.line3');
+                if (lastLine && window.getComputedStyle(lastLine).animationName !== 'none') {
+                    lastLine.addEventListener('animationend', function(e) {
+                        if (e.animationName === 'typing3') revealMenu();
+                    });
+                    // safety fallback in case animationend doesn't fire
+                    setTimeout(revealMenu, 14000);
+                } else {
+                    // If the element isn't present yet, reveal after a short delay
+                    setTimeout(revealMenu, 14000);
+                }
+            })();
         });
     </script>
 </body>
