@@ -1,0 +1,7 @@
+GSAP and ScrollTrigger are bundled locally from gsap@3.15.0 for this static site.
+
+GSAP Standard License information: https://gsap.com/standard-license
+GSAP licensing and usage information: https://gsap.com/licensing/
+
+The GSAP and ScrollTrigger source files retain their own package copyright and
+license notices.

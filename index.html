@@ -2,1627 +2,206 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chandan's - Portfolio</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-            background: #1e1e1e;
-            color: #d4d4d4;
-            min-height: 100vh;
-            padding: 0;
-            transition: all 0.3s;
-        }
-
-        body.light-mode {
-            background: #ffffff;
-            color: #333333;
-        }
-
-        body.light-mode .vscode-window {
-            background: #ffffff;
-        }
-
-        body.light-mode .title-bar {
-            background: #e8e8e8;
-            border-bottom-color: #d0d0d0;
-        }
-
-        body.light-mode .title-text {
-            color: #333333;
-        }
-
-        body.light-mode .tabs {
-            background: #f3f3f3;
-            border-bottom-color: #d0d0d0;
-        }
-
-        body.light-mode .tab {
-            background: #f3f3f3;
-            color: #666666;
-            border-right-color: #d0d0d0;
-        }
-
-        body.light-mode .tab.active {
-            background: #ffffff;
-            color: #333333;
-        }
-
-        body.light-mode .terminal-header {
-            background: #f3f3f3;
-            border-bottom-color: #d0d0d0;
-        }
-
-        body.light-mode .terminal-title {
-            color: #333333;
-        }
-
-        body.light-mode .terminal-actions {
-            color: #666666;
-        }
-
-        body.light-mode .terminal-body {
-            background: #ffffff;
-            color: #333333;
-        }
-
-        body.light-mode .prompt {
-            color: #0066cc;
-        }
-
-        body.light-mode .class-name {
-            color: #008080;
-        }
-
-        body.light-mode .method {
-            color: #795e26;
-        }
-
-        body.light-mode .help-command {
-            color: #795e26;
-        }
-
-        body.light-mode .help-command:hover {
-            background: #f0f0f0;
-        }
-
-        body.light-mode .comment {
-            color: #008000;
-        }
-
-        body.light-mode .keyword {
-            color: #0000ff;
-        }
-
-        body.light-mode .value {
-            color: #a31515;
-        }
-
-        body.light-mode .key {
-            color: #0066cc;
-        }
-
-        body.light-mode .journey-container {
-            background: linear-gradient(135deg, #f8f8f8 0%, #f0f0f0 100%);
-        }
-
-        body.light-mode .journey-node {
-            background: #ffffff;
-            border-color: #0066cc;
-        }
-
-        body.light-mode .journey-node.current {
-            border-color: #ff8c00;
-            background: linear-gradient(135deg, #fff8dc 0%, #f0f0f0 100%);
-        }
-
-        body.light-mode .journey-node.target {
-            border-color: #008080;
-            background: linear-gradient(135deg, #e0f7f7 0%, #f0f0f0 100%);
-        }
-
-        body.light-mode .node-title {
-            color: #008080;
-        }
-
-        body.light-mode .node-subtitle {
-            color: #0066cc;
-        }
-
-        body.light-mode .node-skills {
-            color: #008000;
-        }
-
-        body.light-mode .skills-chart {
-            background: linear-gradient(135deg, #f8f8f8 0%, #f0f0f0 100%);
-        }
-
-        body.light-mode .skill-bar-bg {
-            background: rgba(240, 240, 240, 0.8);
-        }
-
-        body.light-mode .skill-category {
-            background: rgba(0, 128, 0, 0.1);
-        }
-
-        body.light-mode .progress-item {
-            background: linear-gradient(135deg, #f8f8f8 0%, #f0f0f0 100%);
-            border-left-color: #0066cc;
-        }
-
-        body.light-mode .progress-item.completed {
-            border-left-color: #008080;
-            background: linear-gradient(135deg, #e0f7f7 0%, #f0f0f0 100%);
-        }
-
-        body.light-mode .progress-name {
-            color: #008080;
-        }
-
-        body.light-mode .progress-status {
-            background: rgba(0, 102, 204, 0.1);
-            color: #0066cc;
-        }
-
-        body.light-mode .progress-description {
-            color: #666666;
-        }
-
-        body.light-mode .contact-card {
-            background: linear-gradient(135deg, #f8f8f8 0%, #f0f0f0 100%);
-            border-color: #0066cc;
-        }
-
-        body.light-mode .stat-card {
-            background: linear-gradient(135deg, #0066cc 0%, #008080 100%);
-            color: #ffffff;
-        }
-
-        /* LIGHT MODE STYLES FOR DIVIDER */
-        body.light-mode .section-title {
-            color: #008080;
-            border-bottom: 1px solid #008080; /* Solid line for light mode */
-            padding-bottom: 5px; /* Spacing for the line */
-        }
-        
-        /* NEW: Light Mode Style for Output Container */
-        body.light-mode .output-container {
-            background: #f8f8f8; /* Light grey for light mode */
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        body.light-mode .terminal-body::-webkit-scrollbar-track {
-            background: #f0f0f0;
-        }
-
-        body.light-mode .terminal-body::-webkit-scrollbar-thumb {
-            background: #0066cc;
-        }
-
-        body.light-mode .terminal-body::-webkit-scrollbar-thumb:hover {
-            background: #008080;
-        }
-
-        .vscode-window {
-            background: #1e1e1e;
-            max-width: 1400px;
-            margin: 0 auto;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .title-bar {
-            background: #323233;
-            padding: 6px 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid #2d2d2d;
-        }
-
-        .window-buttons {
-            display: flex;
-            gap: 6px;
-        }
-
-        .window-button {
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            background: #ff5f56;
-        }
-
-        .window-button:nth-child(2) {
-            background: #ffbd2e;
-        }
-
-        .window-button:nth-child(3) {
-            background: #27c93f;
-        }
-
-        .title-text {
-            color: #cccccc;
-            font-size: 11px;
-            flex: 1;
-            text-align: center;
-        }
-
-        .tabs {
-            background: #2d2d2d;
-            display: flex;
-            padding: 0;
-            border-bottom: 1px solid #1e1e1e;
-        }
-
-        .tab {
-            padding: 6px 15px;
-            background: #2d2d2d;
-            color: #969696;
-            border-right: 1px solid #1e1e1e;
-            font-size: 11px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .tab.active {
-            background: #1e1e1e;
-            color: #ffffff;
-        }
-
-        .python-icon {
-            color: #4b8bbe;
-            font-weight: bold;
-        }
-
-        .terminal-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .terminal-header {
-            background: #252526;
-            padding: 5px 12px;
-            border-bottom: 1px solid #1e1e1e;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .terminal-title {
-            color: #cccccc;
-            font-size: 11px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .terminal-actions {
-            display: flex;
-            gap: 8px;
-            color: #cccccc;
-            font-size: 14px;
-        }
-
-        .action-btn {
-            cursor: pointer;
-            padding: 2px 4px;
-            border-radius: 3px;
-            transition: all 0.2s;
-        }
-
-        .action-btn:hover {
-            background: #3d3d3d;
-            color: #4ec9b0;
-        }
-
-        .terminal-body {
-            padding: 20px 30px;
-            overflow-y: auto;
-            flex: 1;
-            background: #1e1e1e;
-            font-size: 16px;
-        }
-
-        .terminal-line {
-            margin: 6px 0;
-            line-height: 1.6;
-        }
-
-        .prompt {
-            color: #4b8bbe;
-            font-weight: bold;
-        }
-
-        .command {
-            color: #ce9178;
-        }
-
-        .comment {
-            color: #6a9955;
-            font-size: 14px;
-        }
-
-        .output {
-            margin: 15px 0;
-            color: #d4d4d4;
-        }
-
-        /* UPDATED: Section Title - Includes divider */
-        .section-title {
-            color: #4ec9b0;
-            font-weight: bold;
-            margin: 25px 0 10px 0; 
-            font-size: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-transform: uppercase;
-            /* NEW: Solid line divider style */
-            border-bottom: 1px solid #4ec9b0; 
-            padding-bottom: 5px;
-            margin-bottom: 10px;
-        }
-
-        /* NEW: Output Container for Visual Separation */
-        .output-container {
-            background: #252526; /* Slightly lighter dark grey */
-            padding: 15px;
-            border-radius: 6px;
-            margin: 15px 0;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-        }
-        /* FIX: Override the default 25px top margin for the title when inside the container. */
-        .output-container .section-title {
-            margin-top: 0;
-        }
-
-        /* NEW: Styles for the text content body */
-        .about-text-container {
-            margin: 10px 0 20px 0;
-            padding-left: 10px;
-            line-height: 1.6;
-            border-left: 3px solid #69bce9;
-            padding-bottom: 5px;
-        }
-
-        .about-text-container p {
-            margin: 5px 0; /* Add slight spacing between paragraphs */
-            font-size: 15px;
-        }
-        
-        .bio-text {
-            color: #d4d4d4;
-        }
-
-        .content-line {
-            margin: 8px 0;
-            padding-left: 25px;
-            font-size: 15px;
-            line-height: 1.8;
-        }
-
-        .key {
-            color: #9cdcfe;
-        }
-
-        .value {
-            color: #ce9178;
-        }
-
-        .method {
-            color: #dcdcaa;
-        }
-
-        .class-name {
-            color: #4ec9b0;
-        }
-
-        .string {
-            color: #ce9178;
-        }
-
-        .keyword {
-            color: #c586c0;
-        }
-
-        .link {
-            color: #4b8bbe;
-            text-decoration: none;
-            border-bottom: 1px dotted #4b8bbe;
-            font-size: 10px;
-        }
-
-        .link:hover {
-            color: #569cd6;
-            border-bottom-color: #569cd6;
-        }
-
-        .input-line {
-            display: flex;
-            align-items: center;
-            margin-top: 12px;
-        }
-
-        #userInput {
-            background: transparent;
-            border: none;
-            color: #ce9178;
-            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-            font-size: 11px;
-            outline: none;
-            flex: 1;
-            margin-left: 8px;
-        }
-
-        /* This controls the placeholder text */
-        #userInput::placeholder {
-            color: #9ca3af;     /* lighter gray so it’s readable but subtle */
-            font-size: 12px;    /* match input text size */
-            opacity: 0.9;       /* make it slightly more visible */
-            font-style: italic; /* optional: gives that “hint” look */
-        }
-
-        .help-command {
-            color: #dcdcaa;
-            cursor: pointer;
-            padding: 2px 4px;
-            border-radius: 3px;
-            transition: all 0.2s;
-            display: inline-block;
-        }
-
-        .help-command:hover {
-            background: #2d2d2d;
-            transform: scale(1.05);
-        }
-
-        .error {
-            color: #f48771;
-        }
-
-        .success {
-            color: #4ec9b0;
-        }
-        
-        .company-title {
-            font-weight: bold;
-            color: #1c76f5;
-            font-size: 16px;
-        }
-
-        .company-name {
-            font-weight: normal;
-            color: #27c8f1;
-            font-size: 14px;
-        }
-
-        /* --- NEW EDUCATION STYLES --- */
-        .education-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 5px;
-        }
-
-        .education-degree {
-            font-weight: bold;
-            color: #1c76f5;
-            font-size: 16px;
-            flex-grow: 1;
-            padding-right: 10px;
-        }
-
-        .education-year {
-            color: #9cdcfe; /* Key color */
-            font-size: 14px;
-            font-weight: bold;
-            padding: 3px 8px;
-            background: rgba(75, 139, 190, 0.2); /* Same as progress status */
-            border-radius: 4px;
-            flex-shrink: 0; /* Prevents shrinking */
-            line-height: 1; /* Keep it compact */
-        }
-
-        .coursework-list {
-            list-style-type: none; /* Remove default list style */
-            margin-left: 20px;
-            margin-top: 5px;
-            padding-left: 0; /* Ensure no extra padding */
-        }
-
-        .coursework-list li {
-            position: relative;
-            margin-left: 10px;
-            margin-bottom: 3px;
-            padding-left: 15px; /* Space for the custom bullet */
-            font-size: 14px;
-            color: #ce9178; /* Text color remains white/light gray */
-        }
-        
-        .coursework-list li::before {
-            content: '•'; /* Custom bullet point */
-            color: #ffffff; /* Explicitly set the bullet color to white */
-            font-weight: bold;
-            display: inline-block;
-            width: 1em;
-            margin-left: -1em;
-        }
-
-        /* Update light mode style for bullet */
-        body.light-mode .coursework-list li::before {
-            color: #ffffff; /* Dark color for light mode bullet */
-        }
-
-        /* --- END NEW EDUCATION STYLES --- */
-
-        /* Career Journey Styles */
-        .journey-container {
-            margin: 12px 0;
-            padding: 15px;
-            background: linear-gradient(135deg, #252526 0%, #2d2d2d 100%);
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-        }
-
-        .journey-path {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: relative;
-            margin: 12px 0;
-            gap: 6px;
-        }
-
-        .journey-node {
-            flex: 1;
-            min-width: 100px;
-            text-align: center;
-            position: relative;
-            padding: 10px 8px;
-            background: rgba(30, 30, 30, 0.8);
-            border: 2px solid #4b8bbe;
-            border-radius: 10px;
-            transition: all 0.3s;
-            backdrop-filter: blur(10px);
-        }
-
-        .journey-node:hover {
-            transform: translateY(-3px);
-            border-color: #4ec9b0;
-            box-shadow: 0 6px 20px rgba(75, 139, 190, 0.4);
-        }
-
-        .journey-node.current {
-            border-color: #ffd343;
-            background: linear-gradient(135deg, #3d3d1e 0%, #2d2d2d 100%);
-            box-shadow: 0 4px 15px rgba(255, 211, 67, 0.3);
-        }
-
-        .journey-node.target {
-            border-color: #4ec9b0;
-            background: linear-gradient(135deg, #1e3a2e 0%, #2d2d2d 100%);
-            box-shadow: 0 4px 15px rgba(78, 201, 176, 0.3);
-        }
-
-        .node-title {
-            color: #4ec9b0;
-            font-weight: bold;
-            margin-bottom: 4px;
-            font-size: 14px;
-        }
-
-        .node-subtitle {
-            color: #9cdcfe;
-            font-size: 12px;
-            margin-bottom: 6px;
-        }
-
-        .node-skills {
-            font-size: 11px;
-            color: #6a9955;
-            line-height: 1.4;
-        }
-
-        .journey-arrow {
-            color: #4b8bbe;
-            font-size: 16px;
-            margin: 0 3px;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 0.5; }
-            50% { opacity: 1; }
-        }
-        
-        /* --- NEW SKILLS BOX STYLES --- */
-        .skills-grid-container {
-            margin: 12px 0;
-            padding: 15px;
-            border-radius: 8px;
-            display: grid;
-            /* Creates a responsive grid with minimum box width of 140px */
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
-            gap: 10px;
-        }
-
-        .skill-box {
-            padding: 12px;
-            background: #2d2d2d; /* Slightly darker shade for the box */
-            border-radius: 6px;
-            border-left: 3px solid #4ec9b0; /* Accent color on the left */
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
-            transition: transform 0.2s, background 0.2s;
-            cursor: default;
-        }
-
-        .skill-box:hover {
-            transform: translateY(-2px);
-            background: #3d3d3d; /* Subtle hover effect */
-        }
-
-        .skill-name {
-            color: #dcdcaa; /* Method/Function color for the skill name */
-            font-weight: bold;
-            font-size: 15px;
-            margin-bottom: 4px;
-            display: block;
-        }
-
-        .skill-level {
-            font-size: 12px;
-            color: #9cdcfe; /* Key color for the level */
-            display: block;
-        }
-
-        .skill-category-tag {
-            display: inline-block;
-            margin-top: 6px;
-            padding: 2px 8px;
-            border-radius: 3px;
-            font-size: 10px;
-            color: #6a9955; /* Comment color */
-            background: rgba(106, 153, 85, 0.2);
-            font-style: italic;
-        }
-
-        /* Light mode adjustments for the skill box */
-        body.light-mode .skill-box {
-            background: #f0f0f0;
-            border-left-color: #008080;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        body.light-mode .skill-box:hover {
-            background: #e8e8e8;
-        }
-
-        body.light-mode .skill-name {
-            color: #795e26;
-        }
-
-        body.light-mode .skill-level {
-            color: #0066cc;
-        }
-
-        body.light-mode .skill-category-tag {
-            color: #008000;
-            background: rgba(0, 128, 0, 0.1);
-        }
-        /* --- END NEW SKILLS BOX STYLES --- */
-        /* Progress Tracker Styles */
-        .progress-tracker {
-            margin: 12px 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 8px;
-        }
-
-        .progress-item {
-            padding: 10px;
-            background: linear-gradient(135deg, #252526 0%, #2d2d2d 100%);
-            border-radius: 8px;
-            border-left: 3px solid #4b8bbe;
-            transition: all 0.3s;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-        }
-
-        .progress-item:hover {
-            transform: translateX(3px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-        }
-
-        .progress-item.completed {
-            border-left-color: #4ec9b0;
-            background: linear-gradient(135deg, #1e3a2e 0%, #2d2d2d 100%);
-        }
-
-        .progress-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 5px;
-        }
-
-        .progress-name {
-            color: #4ec9b0;
-            font-weight: bold;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .progress-status {
-            color: #9cdcfe;
-            font-size: 11px;
-            background: rgba(75, 139, 190, 0.2);
-            padding: 3px 8px;
-            border-radius: 4px;
-        }
-
-        .progress-bar-bg {
-            background: rgba(30, 30, 30, 0.6);
-            height: 5px;
-            border-radius: 3px;
-            overflow: hidden;
-            box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
-        }
-
-        .progress-bar-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #4b8bbe 0%, #4ec9b0 100%);
-            border-radius: 3px;
-            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .progress-description {
-            color: #858585;
-            font-size: 8px;
-            margin-top: 3px;
-            line-height: 1.3;
-        }
-
-        .icon {
-            font-size: 12px;
-        }
-
-        .stat-card {
-            display: inline-block;
-            padding: 6px 10px;
-            margin: 4px;
-            background: linear-gradient(135deg, #4b8bbe 0%, #4ec9b0 100%);
-            border-radius: 5px;
-            color: #1e1e1e;
-            font-weight: bold;
-            font-size: 10px;
-            box-shadow: 0 2px 8px rgba(75, 139, 190, 0.4);
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 10px;
-            margin: 12px 0;
-        }
-
-        .contact-card {
-            padding: 10px;
-            background: linear-gradient(135deg, #252526 0%, #2d2d2d 100%);
-            border-radius: 8px;
-            border: 2px solid #4b8bbe;
-            transition: all 0.3s;
-            text-align: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-        }
-
-        .contact-card:hover {
-            transform: translateY(-3px);
-            border-color: #4ec9b0;
-            box-shadow: 0 6px 16px rgba(75, 139, 190, 0.4);
-        }
-
-        .contact-icon {
-            font-size: 20px;
-            margin-bottom: 6px;
-        }
-
-        .contact-label {
-            color: #9cdcfe;
-            font-size: 9px;
-            margin-bottom: 4px;
-        }
-
-        @media (max-width: 768px) {
-            .terminal-body {
-                padding: 10px;
-                font-size: 10px;
-            }
-            .journey-path {
-                flex-direction: column;
-            }
-            .journey-arrow {
-                transform: rotate(90deg);
-                margin: 6px 0;
-            }
-            .progress-tracker {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Scrollbar styling */
-        .terminal-body::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .terminal-body::-webkit-scrollbar-track {
-            background: #1e1e1e;
-        }
-
-        .terminal-body::-webkit-scrollbar-thumb {
-            background: #4b8bbe;
-            border-radius: 3px;
-        }
-
-        .terminal-body::-webkit-scrollbar-thumb:hover {
-            background: #4ec9b0;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07090f">
+    <meta name="description" content="Chandan N. — aspiring software engineer exploring Java, cloud, DevOps, automation, and thoughtful software development.">
+    <title>Chandan N. — Software Engineer</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./cinematic.css">
 </head>
 <body>
-    <div class="vscode-window">
-        <div class="title-bar">
-            <div class="window-buttons">
-                <div class="window-button"></div>
-                <div class="window-button"></div>
-                <div class="window-button"></div>
-            </div>
-            <div class="title-text">Portfolio - Macbook</div>
-        </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <canvas class="cosmic-scene" id="cosmic-scene" aria-hidden="true"></canvas>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="cursor-orbit" id="cursor-orbit" aria-hidden="true"><span></span></div>
 
-        <div class="tabs">
-            <!-- <div class="tab active">
-                <span class=" "></span> 
-            </div> -->
-        </div>
+    <header class="site-header">
+        <a class="wordmark" href="#home" aria-label="Chandan N., home">
+            <span class="wordmark-mark" aria-hidden="true">C<span>.</span></span>
+            <span>CHANDAN N.</span>
+        </a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false" title="Toggle color theme">
+            <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+            <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-        <div class="terminal-container">
-            <div class="terminal-header">
-                <div class="terminal-title">
-                    <span>▶ TERMINAL</span>
-                    <span style="color: #858585; font-size: 9px;"></span>
-                </div>
-                <div class="terminal-actions">
-                    <span class="action-btn" id="themeToggle" title="Toggle Light/Dark Mode">☀️</span>
-                </div>
-            </div>
-
-            <div class="terminal-body" id="terminal">
-                <div class="terminal-line" style="margin-top: 6px;">
-                    <span class="prompt">>>> </span><span class="keyword">from</span> <span class="class-name">portfolio</span> <span class="keyword">import</span> <span class="class-name">Chandan_N</span>
-                </div>
-                <div class="terminal-line" style="margin-top: 15px;">
-                    <span class="comment"># Initializing portfolio...</span>
-                </div>
-                <div class="terminal">
-                    <p class="typing-line line1">Hello👋! I'm Chandan. Welcome to my portfolio!</p>
-                    <p class="typing-line line2">I'm a Information science graduate from MIT, Mysore.</p>
-                    <p class="typing-line line3">Interested in DevOps, Cloud, and Software Development.👩🏻‍💻 </p>
-                </div>
-
-                <style>
-                    /* MODIFIED: Terminal style updated to remove padding/width for flush-left typing */
-                    .terminal {
-                        background-color: transparent;
-                        color: #50b2df;
-                        font-family: 'Consolas', monospace;
-                        /* Removed padding: 20px; and width: fit-content; for flush-left look */
-                        border-radius: 10px;
-                    }
-
-                    /* NEW: Remove default margins from paragraphs for clean lines */
-                    .terminal p {
-                        margin: 0;
-                    }
-
-                    /* hide lines initially */
-                    .typing-line {
-                        overflow: hidden;
-                        border-right: 3px solid #a6e3a1;
-                        white-space: nowrap;
-                        width: 0;
-                        visibility: hidden;
-                        animation-fill-mode: forwards; /* Ensures final width is kept */
-                    }
-
-                    /* Typing animations adjusted to character counts */
-                    /* Calculated using ~80ms per character (0.08s/char) and small gaps */
-                    /* Line 1: 45 chars -> 3.60s */
-                    .line1 {
-                        animation:
-                            typing1 3.6s steps(45, end) forwards,    /* Typing animation (45 chars) */
-                            blink 0.8s infinite,                     /* Blink while typing */
-                            stop-blink 0.1s linear 3.6s forwards;    /* Stop blink when typing finishes */
-                        visibility: visible;
-                    }
-
-                    /* Line 2: 52 chars -> 4.16s; starts after line1 + 0.2s gap (3.8s delay) */
-                    .line2 {
-                        animation:
-                            typing2 4.16s steps(52, end) forwards 3.8s,  /* Typing animation (52 chars) */
-                            blink 0.8s infinite 3.8s,                    /* Blink starts with typing */
-                            stop-blink 0.1s linear 7.96s forwards;      /* Stop blink when line2 finishes (3.8 + 4.16) */
-                        animation-fill-mode: forwards;
-                    }
-
-                    /* Line 3: 56 chars -> 4.48s; starts after line1+line2+gaps (8.16s delay) */
-                    .line3 {
-                        animation:
-                            typing3 4.48s steps(56, end) forwards 8.16s, /* Typing animation (56 chars) */
-                            blink 0.8s infinite 8.16s;                    /* Blink starts with typing */
-                        animation-fill-mode: forwards;
-                    }
-
-                    /* Typing keyframes updated to match character widths */
-                    @keyframes typing1 {
-                        from { width: 0; visibility: visible; }
-                        to   { width: 46.5ch; visibility: visible; }
-                    }
-                    @keyframes typing2 {
-                        from { width: 0; visibility: visible; }
-                        to   { width: 52ch; visibility: visible; }
-                    }
-                    @keyframes typing3 {
-                        from { width: 0; visibility: visible; }
-                        to   { width: 56.5ch; visibility: visible; }
-                    }
-
-                    /* Cursor blink (Keep existing) */
-                    @keyframes blink {
-                        50% { border-color: transparent; }
-                    }
-
-                    /* NEW Keyframe to permanently hide the cursor by making the border transparent */
-                    @keyframes stop-blink {
-                        to { border-right-color: transparent; }
-                    }
-                </style>
-                <div class="terminal-line" style="margin-top: 15px;">
-                    <div id="initial-menu" style="display: none;">
-                        <div class="terminal-line" style="margin-top: 15px;">
-                            <span class="comment"># Let's Dive In! 🚀</span>
-                        </div>
-                        <div class="terminal-line" style="margin-top: 15px;">
-                            <span class="comment"># Available Methods:</span>
-                        </div>
-                        <div class="terminal-line" style="margin-top: 8px;">
-                            <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="about">about()</span>
-                            <span class="comment" style="margin-left: 25px;"># Learn about me 👤</span>
-                        </div>
-                        <div class="terminal-line">
-                            <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="education">education()</span>
-                            <span class="comment" style="margin-left: 15px;"># View educational background 🎓</span>
-                        </div>
-                        <div class="terminal-line">
-                            <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="experience">experience()</span>
-                            <span class="comment" style="margin-left: 14px;"># See work experience 💼</span>
-                        </div>
-                        <div class="terminal-line">
-                            <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="skills">skills()</span>
-                            <span class="comment" style="margin-left: 35px;"># Check technical skills 📊</span>
-                        </div>
-                        <div class="terminal-line">
-                            <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="projects">projects()</span>
-                            <span class="comment" style="margin-left: 25px;"># Explore my projects 🚀</span>
-                        </div>
-                        <div class="terminal-line">
-                            <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="contact">contact()</span>
-                            <span class="comment" style="margin-left: 28px;"># Get in touch 📧</span>
-                        </div>
-                        <div class="terminal-line">
-                            <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="all">display_all()</span>
-                            <span class="comment" style="margin-left: 18px;"># Show complete portfolio 📋</span>
-                        </div>
-                        <div class="terminal-line" style="margin-top: 8px;">
-                            <span class="comment"># Click on any method above to execute it! 💡</span>
-                        </div>
-                        <div class="terminal-line">
-                            <span class="comment"># Type 'clear' to clear the terminal 🗑️</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="output" ></div>
-                <div class="input-line">
-                    <span class="prompt">>>> </span>
-                    <input type="text" id="userInput" autofocus autocomplete="off" placeholder="Type a command such as 'about' or click above...">
+    <main id="main">
+        <section class="hero" id="home" data-chapter="home" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Aspiring Software Engineer <span class="eyebrow-divider">/</span> Bengaluru, India</p>
+                <h1 id="hero-title">Chandan <em>N.</em></h1>
+                <p class="hero-statement">Curious about how things work.<br>Focused on making them <em>useful.</em></p>
+                <p class="hero-description">I’m an Information Science graduate building a strong foundation in software engineering, automation, and cloud technologies.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+                    <a class="button button-quiet" href="https://github.com/Chandan-n-raj" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
-        </div>
-    </div>
+            <div class="hero-visual" aria-hidden="true">
+                <span class="hero-visual-glow"></span>
+                <span class="hero-visual-ring hero-visual-ring-outer"></span>
+                <span class="hero-visual-ring hero-visual-ring-inner"></span>
+                <span class="hero-visual-orbit"></span>
+                <span class="hero-visual-core"></span>
+            </div>
+            <div class="hero-caption" aria-hidden="true">
+                <span>JAVA &amp; SOFTWARE DEVELOPMENT</span>
+                <span>CLOUD · DEVOPS · AUTOMATION</span>
+            </div>
+            <a class="scroll-cue" href="#about"><span class="scroll-cue-line" aria-hidden="true"></span> Scroll to explore</a>
+        </section>
 
-    <script>
-        const portfolioData = {
-            // UPDATED: Simple strings for clear structure
-            about: {
-                name: "Chandan N",
-                background: "I’m an Information Science graduate passionate about building scalable and efficient software solutions. With a solid foundation in Java, SQL, and software development, I’ve gained practical experience in automation and CI/CD pipelines through academic projects and internships",
-                passion: "Currently, I’m expanding my skill set in Cloud technologies to strengthen my understanding of modern deployment and infrastructure practices. My goal is to contribute to an innovative organization where I can grow, learn, and build technology that truly matters."
-            },
-            // journey: [
-            //     {
-            //         title: "BE in ISE",
-            //         subtitle: "2020-2024",
-            //         skills: "DevOps, Cloud,Java Programming",
-            //         type: "education"
-            //     },
-            //     {
-            //         title: "web developer intern",
-            //         subtitle: "Varcons Technology",
-            //         skills: "Full-Stack, CI/CD, Debugging, Documentation",
-            //         type: "experience"
-            //     }
-                
-            // ],
-            // MODIFIED: Added coursework array
-            education: [
-                {
-                    degree: "Bachelor of Engineering (B.E) In Information Science and Engineering",
-                    institution: "Maharaja Institute of Technology, Mysore, India",
-                    year: "2020-2024",
-                    coursework: ["DSA", "Database Management Systems", "Java Programming", "Computer Networks", "Operating System", "Software Development" ,"Software Development life cycle"]
-                }
-            ],
-            // UPDATED: Using simple list structure
-            experience: [
-                
-                {
-                    title: "Web developer intern",
-                    company: "Varcons Technology, Bangalore, India",
-                    duration: "June 2023 - Sept 2023",
-                    points: ["Built and optimized REST-based web applications with SQL, improving data retrieval speed by 20%.",
-                        "Applied Agile and CI/CD practices in end-to-end application development.",
-                        "Collaborated across teams to integrate scalable backend services into production workflows.",
-                        "Designed user-friendly interfaces using Figma"
-                    ]
-                }
-            ],
-           // UPDATED: New skills list categorized as requested, grouped into two items. Levels are removed.
-            skills: [
-                { 
-                    name: "Java, Python, MySQL", 
-                    category: "Languages/Databases" 
-                },
-                { 
-                    name: "Pandas, REST API, Matplotlib", 
-                    category: "Frameworks" 
-                },
-                { 
-                    name: "Linux CLI, Git, GitHub, CI/CD (GitHub Actions), GitHub copilot, Docker, Jenkins, Microsoft Azure", 
-                    category: "Tools" 
-                },
-                { 
-                    name: "Teamwork, Analytical Thinking, Problem Solving, Adaptability, Decision Making ", 
-                    category: "Soft Skills" 
-                }
-            ],
-            // NEW: Certifications Array (Must be here, separate from skills)
-            certifications: [
-                "Cloud Platform Job Simulation (Verizon)",
-                "Introduction to Cloud (Datacom)",
-                "Microsoft Azure Fundamental AZ-900 'Actively learning' (Microsoft)",
-                "Digital Forensics (Agamya Cyber TechAgamya)"
-            ],
-            projects: [
-                {
-                    name: "URL-Shortener",
-                    description: "Designed and developed a scalable REST API using Spring Boot and Java 21, implementing Base62 encoding for efficient URL shortening and redirection, containerized the application with Docker and integrated MySQL for reliable deployment and environment consistency, and incorporated validation, duplicate handling, Actuator-based health checks, and testing to ensure high reliability and production readiness.",
-                    tech: "Java 21, Spring Boot, MySQL, Docker, Gradle"
-                },
-                {
-                    name: "eDemocracy",
-                    description: "eDemocracy is designed for university and college elections. This project aims to simplify and digitize the voting process, ensuring faster results, increased participation, and reduced human error.",
-                    tech: "Html, css, JavaScript, MySql, PHP"
-                },
-                {
-                    name: "ParkIN ",
-                    description: "ParkIN is a Java-based Vehicle Parking Management System built using Maven. It was developed by adapting my older console-based parking system code and enhancing it with Maven build management, CI/CD automation, and Docker support.",
-                    tech: "Java, Maven, JUnit, GitHub Actions, Docker"
-                },
-                {
-                    name: "Convert_Hub",
-                    description: "This is a complete Android application developed using Java and Android Studio. The app serves as a multi-purpose unit converter, allowing users to convert values between a wide variety of measurement units with a clean, intuitive interface.",
-                    tech: "Android studio, Java, Gradel"
-                },
-                {
-                    name: "To_Do",
-                    description: "The To_Do App is a simple Android application built with Java and SQLite. It helps you manage your daily tasks easily. You can add new tasks, edit them, delete them, or mark them as completed. The app also lets you set task priorities, add notes, and organize tasks by category — all in a clean, easy-to-use interface.",
-                    tech: "Java, SQLite, Android studio"
-                },
-                
+        <section class="content-section about-section" id="about" data-chapter="about" aria-labelledby="about-title">
+            <div class="section-heading" data-reveal>
+                <p class="eyebrow section-index"><span>01</span> About</p>
+                <h2 id="about-title">Grounded in fundamentals.<br><em>Always looking outward.</em></h2>
+            </div>
+            <div class="about-copy" data-reveal>
+                <p class="section-lede" id="professional-summary"></p>
+                <div class="about-pair">
+                    <p id="earlier-background"></p>
+                    <p id="earlier-focus"></p>
+                </div>
+            </div>
+        </section>
 
-            ],
-            contact: {
-                email: "chandan.n.raj1@gmail.com",
-                linkedin: "www.linkedin.com/in/chandan-n-raj/",
-                github: "github.com/Chandan-n-raj", // Example URL
-                Leetcode: "leetcode.com/u/Chandan_N_raj/" // REPLACE with your actual URL/Username
-            },
-        };
+        <section class="content-section education-section" id="education" data-chapter="education" aria-labelledby="education-title">
+            <div class="section-heading" data-reveal>
+                <p class="eyebrow section-index"><span>02</span> Education</p>
+                <h2 id="education-title">The roots of <em>how I build.</em></h2>
+            </div>
+            <div class="education-layout">
+                <article class="education-record" data-reveal>
+                    <p class="eyebrow">Bachelor of Engineering <span class="education-year" id="education-year"></span></p>
+                    <h3 id="education-degree"></h3>
+                    <p id="education-institution"></p>
+                </article>
+                <div class="coursework-panel" data-reveal>
+                    <p class="eyebrow">Relevant coursework</p>
+                    <ul class="coursework-list" id="coursework-list"></ul>
+                </div>
+            </div>
+        </section>
 
-        function showCommandMenu() {
-            return `<div style="margin-top: 15px;">
-                <span class="comment"># Explore more sections:</span>
-                <div style="margin-top: 8px;">
-                    <div class="terminal-line">
-                        <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="about">about()</span>
-                        <span class="comment" style="margin-left: 25px;"># Learn about me 👤</span>
-                    </div>
-                    <div class="terminal-line">
-                        <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="education">education()</span>
-                        <span class="comment" style="margin-left: 15px;"># Educational background 🎓</span>
-                    </div>
-                    <div class="terminal-line">
-                        <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="experience">experience()</span>
-                        <span class="comment" style="margin-left: 14px;"># Work experience 💼</span>
-                    </div>
-                    <div class="terminal-line">
-                        <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="skills">skills()</span>
-                        <span class="comment" style="margin-left: 35px;"># Technical skills 📊</span>
-                    </div>
-                    <div class="terminal-line">
-                        <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="projects">projects()</span>
-                        <span class="comment" style="margin-left: 25px;"># My projects 🚀</span>
-                    </div>
-                    <div class="terminal-line">
-                        <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="contact">contact()</span>
-                        <span class="comment" style="margin-left: 28px;"># Get in touch 📧</span>
-                    </div>
-                    <div class="terminal-line">
-                        <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="all">display_all()</span>
-                        <span class="comment" style="margin-left: 18px;"># Complete portfolio 📋</span>
-                    </div>
-                </div>
-            </div>`;
-        }
-
-
-        const commands = {
-            help: () => {
-                return `<div class="terminal-line" style="margin-top: 10px;">
-                    <span class="comment"># Available Methods:</span>
-                </div>
-                <div class="terminal-line" style="margin-top: 8px;">
-                    <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="about">about()</span>
-                    <span class="comment" style="margin-left: 25px;"># Learn about me 👤</span>
-                </div>
-                <div class="terminal-line">
-                    <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="education">education()</span>
-                    <span class="comment" style="margin-left: 15px;"># View educational background 🎓</span>
-                </div>
-                <div class="terminal-line">
-                    <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="experience">experience()</span>
-                    <span class="comment" style="margin-left: 14px;"># See work experience 💼</span>
-                </div>
-                <div class="terminal-line">
-                    <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="skills">skills()</span>
-                    <span class="comment" style="margin-left: 35px;"># Check technical skills 📊</span>
-                </div>
-                <div class="terminal-line">
-                    <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="projects">projects()</span>
-                    <span class="comment" style="margin-left: 25px;"># Explore my projects 🚀</span>
-                </div>
-                <div class="terminal-line">
-                    <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="contact">contact()</span>
-                    <span class="comment" style="margin-left: 28px;"># Get in touch 📧</span>
-                </div>
-                <div class="terminal-line">
-                    <span class="class-name">Chandan_N</span>.<span class="help-command" data-cmd="all">display_all()</span>
-                    <span class="comment" style="margin-left: 18px;"># Show complete portfolio 📋</span>
-                </div>
-                <div class="terminal-line" style="margin-top: 8px;">
-                    <span class="comment"># Click on any method above to execute it! 💡</span>
-                </div>`;
-            },
-            
-            // MODIFIED: showCommandMenu() moved outside the .output-container
-            about: () => {
-                const d = portfolioData.about;
-                let output = `<div class="terminal-line">
-                    <span class="prompt">>>> </span><span class="class-name">Chandan_N</span>.<span class="method">about</span>()
-                </div>
-                <div class="output">
-                    <div class="output-container">
-                        <span class="section-title"><span class="icon">👤</span> ABOUT ME</span>
-                        <div class="about-text-container">
-                            <p class="bio-text">Hello👋! I'm ${d.name}.</p>
-                            <p class="bio-text">${d.background}</p>
-                            <p class="bio-text">${d.passion}</p>
+        <section class="content-section experience-section" id="experience" data-chapter="experience" aria-labelledby="experience-title">
+            <div class="section-heading" data-reveal>
+                <p class="eyebrow section-index"><span>03</span> Experience</p>
+                <h2 id="experience-title">Learning through <em>practice.</em></h2>
+            </div>
+            <div class="experience-timeline">
+                <span class="timeline-spine" aria-hidden="true"></span>
+                <article class="experience-card" data-reveal>
+                    <span class="experience-marker" aria-hidden="true"><span></span></span>
+                    <div class="experience-heading">
+                        <div>
+                            <p class="eyebrow">Internship</p>
+                            <h3 id="experience-role"></h3>
+                            <p class="experience-company" id="experience-company"></p>
                         </div>
-                        
-                        
-                    </div>
-                    ${showCommandMenu()}
-                </div>`;
-                return output;
-            },
-            
-            // MODIFIED: Implemented education header/year on right and coursework list
-            education: () => {
-                let output = `<div class="terminal-line">
-                    <span class="prompt">>>> </span><span class="class-name">Chandan_N</span>.<span class="method">education</span>()
-                </div>
-                <div class="output">
-                    <div class="output-container">
-                        <span class="section-title"><span class="icon">🎓</span> EDUCATION</span>`;
-                    portfolioData.education.forEach((edu, index) => {
-                        output += `<div class="about-text-container" style="margin-top: 10px;">
-                            <div class="education-header">
-                                <span class="education-degree">
-                                    <strong>${edu.degree}</strong>
-                                </span>
-                                <span class="education-year">${edu.year}</span>
-                            </div>
-                            <p class="bio-text">${edu.institution}</p>`;
-                            
-                        if (edu.coursework && edu.coursework.length > 0) {
-                            output += `<p class="bio-text" style="margin-top: 10px;"><span class="key">Relevant Coursework:</span></p>
-                                <ul class="coursework-list">`;
-                            edu.coursework.forEach(course => {
-                                output += `<li class="value">${course}</li>`;
-                            });
-                            output += `</ul>`;
-                        }
-                        
-                        output += `</div>`;
-                    });
-                    output += `</div>
-                    ${showCommandMenu()}
-                </div>`;
-                return output;
-            },
-            
-            // MODIFIED: showCommandMenu() moved outside the .output-container
-            experience: () => {
-                let output = `<div class="terminal-line">
-                    <span class="prompt">>>> </span><span class="class-name">Chandan_N</span>.<span class="method">experience</span>()
-                </div>
-                <div class="output">
-                    <div class="output-container">
-                        <span class="section-title"><span class="icon">💼</span> WORK EXPERIENCE</span>`;
-                    portfolioData.experience.forEach((exp) => {
-                        output += `<div class="about-text-container" style="margin-top: 10px;">
-                            <p class="bio-text"><span class="company-title">${exp.title}</span></p>
-                            <p class="bio-text">${exp.company}</p>
-                            <p class="bio-text"><span class="key">Duration:</span> ${exp.duration}</p>
-                            <div style="margin-top: 5px;">`;
-                        exp.points.forEach(point => {
-                            output += `<p class="bio-text" style="padding-left: 10px;">• <span class="value">${point}</span></p>`;
-                        });
-                        output += `</div></div>`;
-                    });
-                    output += `</div>
-                    ${showCommandMenu()}
-                </div>`;
-                return output;
-            },
-            
-            // UPDATED SKILLS FUNCTION: Now includes Technical, Soft Skills, and Certifications
-            skills: () => {
-                let technicalContent = '';
-                let softContent = '';
-                
-                // 1. Group Technical and Soft skills
-                portfolioData.skills.forEach((skill) => {
-                    let skillBox;
-                    
-                    if (skill.category === "Soft Skills") {
-                        // For Soft Skills: omit the internal heading
-                        skillBox = `
-                            <div class="skill-box">
-                                <span class="skill-level" style="font-size: 15px; color: #d4d4d4;">${skill.name}</span>
-                            </div>`;
-                        softContent += skillBox;
-                    } else {
-                        // For Technical/Tools: keep the category as the inner heading
-                        skillBox = `
-                            <div class="skill-box">
-                                <span class="skill-name">${skill.category}</span> 
-                                <span class="skill-level" style="font-size: 14px; color: #d4d4d4;">${skill.name}</span>
-                            </div>`;
-                        technicalContent += skillBox;
-                    }
-                });
-
-                // 2. Generate Certifications list
-                let certificationList = portfolioData.certifications.map(cert => 
-                    `<li class="value">${cert}</li>`
-                ).join('');
-
-                let certificationsContent = `
-                    <span class="section-title" style="margin-top: 30px;"><span class="icon">🏆</span> CERTIFICATIONS</span>
-                    <div class="about-text-container" style="border-left: none; padding-left: 0; margin-top: 0; margin-bottom: 0;">
-                        <ul class="coursework-list" style="margin-left: 0; margin-top: 0;">
-                            ${certificationList}
-                        </ul>
-                    </div>
-                `;
-
-                // 3. Build the final output with all three headings
-                let output = `<div class="terminal-line">
-                    <span class="prompt">>>> </span><span class="class-name">Chandan_N</span>.<span class="method">skills</span>()
-                </div>
-                <div class="output">
-                    <div class="output-container">
-                        <span class="section-title"><span class="icon">💻</span> TECHNICAL SKILLS & TOOLS</span>
-                        <div class="skills-grid-container" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
-                            ${technicalContent}
-                        </div>
-
-                        <span class="section-title" style="margin-top: 30px;"><span class="icon">🤝</span> SOFT SKILLS</span>
-                        <div class="skills-grid-container" style="grid-template-columns: 1fr;">
-                            ${softContent}
-                        </div>
-
-                        ${certificationsContent}
-
-                    </div>
-                    ${showCommandMenu()}
-                </div>`;
-                return output;
-            },
-            
-            // MODIFIED: showCommandMenu() moved outside the .output-container
-                projects: () => {
-                let projectContent = '';
-
-                // Iterate over each project and format it into a box
-                portfolioData.projects.forEach((project) => {
-                    projectContent += `
-                        <div class="skill-box project-box">
-                            <span class="skill-name project-title" style="color: #61AEEF; font-size: 16px; margin-bottom: 5px; display: block;">${project.name}</span>
-                            <p class="project-tech-stack" style="margin-top: 5px; color: #9cdcfe; font-size: 14px;">
-                                <span class="key">Tech Stack:</span> <span class="value">${project.tech}</span>
-                            </p>
-                            <p class="project-description" style="margin-top: 5px; line-height: 1.4; font-size: 14px;">
-                                <span class="key">Description:</span> <span class="value">${project.description}</span>
-                            </p>
-                        </div>`;
-                });
-
-                let output = `<div class="terminal-line">
-                    <span class="prompt">>>> </span><span class="class-name">Chandan_N</span>.<span class="method">projects</span>()
-                </div>
-                <div class="output">
-                    <div class="output-container">
-                        <span class="section-title"><span class="icon">🚀</span> PROJECTS</span>
-                        <div class="skills-grid-container" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 15px;">
-                            ${projectContent}
+                        <div class="experience-meta">
+                            <span id="experience-duration"></span>
+                            <span id="experience-location"></span>
                         </div>
                     </div>
-                    ${showCommandMenu()}
-                </div>`;
-                return output;
-            },
-            
-                contact: () => {
-                const data = portfolioData.contact;
-                
-                let output = `<div class="terminal-line">
-                    <span class="prompt">>>> </span><span class="class-name">Chandan_N</span>.<span class="method">contact</span>()
+                    <ul class="experience-list" id="experience-responsibilities"></ul>
+                    <details class="disclosure experience-notes">
+                        <summary>Additional experience notes <span aria-hidden="true">+</span></summary>
+                        <ul class="experience-list notes-list" id="experience-notes"></ul>
+                    </details>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section skills-section" id="skills" data-chapter="skills" aria-labelledby="skills-title">
+            <div class="section-heading" data-reveal>
+                <p class="eyebrow section-index"><span>04</span> Skills &amp; tools</p>
+                <h2 id="skills-title">A field of <em>possibilities.</em></h2>
+                <p class="section-lede">Choose a discipline to explore its tools and concepts.</p>
+            </div>
+            <div class="technology-field" data-reveal>
+                <div class="technology-categories" id="skill-categories" role="group" aria-label="Skill categories"></div>
+                <div class="technology-display" id="skill-display" aria-live="polite">
+                    <p class="eyebrow" id="skill-category-name"></p>
+                    <div class="technology-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <div class="technology-items" id="skill-items"></div>
                 </div>
-                <div class="output">
-                    <div class="output-container">
-                        <span class="section-title"><span class="icon">📧</span> LET'S CONNECT! </span>
-                        
-                        <div class="about-text-container" style="border-left: none; padding-left: 0; margin-top: 5px;">
-                            
-                            <div style="margin-bottom: 15px; display: flex; align-items: center; font-size: 14px;">
-                                <span class="icon" style="margin-right: 12px; font-size: 18px;">✉️</span>
-                                <span class="key" style="margin-right: 10px;">Email:</span> 
-                                <a href="mailto:${data.email}" class="link" target="_blank" style="font-size: 14px; font-weight: bold;">${data.email}</a>
-                            </div>
+            </div>
+            <div class="additional-skills" data-reveal>
+                <p class="eyebrow">Additional skills</p>
+                <p id="additional-skills"></p>
+            </div>
+        </section>
 
-                            <div style="margin-bottom: 15px; display: flex; align-items: center; font-size: 14px;">
-                                <span class="icon" style="margin-right: 12px; font-size: 18px;">💼</span>
-                                <span class="key" style="margin-right: 10px;">LinkedIn:</span> 
-                                <a href="https://${data.linkedin}" class="link" target="_blank" style="font-size: 14px; font-weight: bold;">https://${data.linkedin}</a>
-                            </div>
+        <section class="content-section certifications-section" id="certifications" data-chapter="certifications" aria-labelledby="certifications-title">
+            <div class="section-heading" data-reveal>
+                <p class="eyebrow section-index"><span>05</span> Certifications &amp; learning</p>
+                <h2 id="certifications-title">Curiosity, <em>in practice.</em></h2>
+            </div>
+            <ol class="certification-list" id="certification-list"></ol>
+        </section>
 
-                            <div style="margin-bottom: 15px; display: flex; align-items: center; font-size: 14px;">
-                                <span class="icon" style="margin-right: 12px; font-size: 18px;">🐙</span>
-                                <span class="key" style="margin-right: 10px;">GitHub:</span> 
-                                <a href="https://${data.github}" class="link" target="_blank" style="font-size: 14px; font-weight: bold;">https://${data.github}</a>
-                            </div>
-
-                            <div style="margin-bottom: 5px; display: flex; align-items: center; font-size: 14px;">
-                                <span class="icon" style="margin-right: 12px; font-size: 18px;">🎨</span>
-                                <span class="key" style="margin-right: 10px;">Leetcode:</span> 
-                                <a href="https://${data.Leetcode}" class="link" target="_blank" style="font-size: 14px; font-weight: bold;">https://${data.Leetcode}</a>
-                            </div>
-                        </div>
-                        
-                        <div class="terminal-line" style="margin-top: 25px;">
-                            <span class="key" style="font-size: 15px;">📍 Bangalore, India</span>
-                        </div>
-                        
-                        <div class="terminal-line" style="margin-top: 5px;">
-                            <span class="comment"># I look forward to connecting!🤝</span>
-                        </div>
+        <section class="content-section projects-section" id="projects" data-chapter="projects" aria-labelledby="projects-title">
+            <div class="section-heading" data-reveal>
+                <p class="eyebrow section-index"><span>06</span> Selected projects</p>
+                <h2 id="projects-title">Ideas made <em>tangible.</em></h2>
+                <p class="section-lede">Five projects, each represented by a conceptual visual inspired by its purpose.</p>
+            </div>
+            <p class="project-visual-note">Conceptual illustrations — not screenshots or system architecture diagrams.</p>
+            <div class="project-experience" id="project-experience">
+                <div class="project-showcase" data-reveal>
+                    <div class="project-art" id="project-art" aria-hidden="true"></div>
+                    <div class="project-showcase-caption">
+                        <span id="project-position"></span>
+                        <span>CONCEPTUAL VISUAL</span>
                     </div>
-                    ${showCommandMenu()}
-                </div>`;
-                return output;
-            },
-
-            // MODIFIED: display_all logic simplified to remove command prompt/menu/container wrappers from individual commands
-            all: () => {
-                let output = `<div class="terminal-line">
-                    <span class="prompt">>>> </span><span class="class-name">Chandan_N</span>.<span class="method">display_all</span>()
-                </div>`;
-                
-                // Helper to extract the core HTML content of a command (excluding prompt, output wrapper, and command menu)
-                const extractCoreContent = (html) => {
-                    // Remove outer <div class="terminal-line">...</div>
-                    let core = html.replace(/<div class="terminal-line">[\s\S]*?<\/div>\n/g, '');
-                    // Remove outer <div class="output"> and its closing tag
-                    core = core.replace(/<div class="output">/, '').replace(/<\/div>\s*$/g, '');
-                    // Remove the command menu at the end
-                    core = core.substring(0, core.lastIndexOf('<div style="margin-top: 15px;">')); 
-                    return core;
-                };
-
-                output += `<div class="output">`;
-                // Append the core content of each section
-                output += extractCoreContent(commands.about());
-                output += extractCoreContent(commands.education());
-                output += extractCoreContent(commands.experience());
-                output += extractCoreContent(commands.skills());
-                output += extractCoreContent(commands.projects());
-                output += extractCoreContent(commands.contact());
-
-                output += `</div>`; // Close outer output block
-                output += showCommandMenu();
-                
-                return output;
-            },
-
-            clear: () => {
-                clearTerminal();
-                return '';
-            }
-        };
-
-        function executeCommand(cmd) {
-            const outputDiv = document.getElementById('output');
-            const input = document.getElementById('userInput');
-            
-            if (!cmd) return;
-            
-            cmd = cmd.toString().trim().toLowerCase();
-            
-            if (cmd === 'clear') {
-                clearTerminal();
-                if (input) input.value = '';
-                return;
-            }
-            
-            if (cmd === '') {
-                return;
-            }
-            
-            const resultDiv = document.createElement('div');
-            
-            if (commands[cmd]) {
-                resultDiv.innerHTML = commands[cmd]();
-            } else {
-                resultDiv.innerHTML = `<div class="terminal-line">
-                    <span class="prompt">>>> </span><span class="string">${cmd}</span>
                 </div>
-                <div class="output">
-                    <span class="error">AttributeError: 'Chandan_N' object has no attribute '${cmd}'</span><br>
-                    <span class="comment">Click any method above or type help</span>
-                </div>`;
-            }
-            
-            outputDiv.appendChild(resultDiv);
-            
-            const terminalBody = document.querySelector('.terminal-body');
-            if (terminalBody) {
-                terminalBody.scrollTop = terminalBody.scrollHeight;
-            }
-            
-            if (input) input.value = '';
-        }
+                <div class="project-content" id="project-content" data-reveal aria-live="polite" aria-atomic="true">
+                    <h3 id="project-name"></h3>
+                    <p class="project-description" id="project-description"></p>
+                    <div class="project-tech" id="project-tech"></div>
+                    <details class="project-extra" id="project-additional">
+                        <summary>Additional project details <span aria-hidden="true">+</span></summary>
+                        <p id="project-additional-description"></p>
+                    </details>
+                </div>
+                <div class="project-picker" id="project-nodes" role="group" aria-label="Choose a project" data-reveal></div>
+                <p class="project-instructions">Select a project or use the arrow keys to explore.</p>
+            </div>
+        </section>
 
-        function clearTerminal() {
-            const outputDiv = document.getElementById('output');
-            if (outputDiv) {
-                outputDiv.innerHTML = '';
-            }
-        }
+        <section class="content-section contact-section" id="contact" data-chapter="contact" aria-labelledby="contact-title">
+            <div class="contact-copy" data-reveal>
+                <p class="eyebrow section-index"><span>07</span> Contact</p>
+                <h2 id="contact-title">Let’s see<br>what’s <em>next.</em></h2>
+                <p class="section-lede">Interested in software development, cloud, and DevOps. Reach out or find me around the web.</p>
+            </div>
+            <div class="contact-details" data-reveal>
+                <a class="email-link" id="email-link"></a>
+                <nav class="social-links" id="social-links" aria-label="Social and professional links"></nav>
+            </div>
+        </section>
+    </main>
 
-        function toggleTheme() {
-            document.body.classList.toggle('light-mode');
-            const icon = document.getElementById('themeToggle');
-            if (icon) {
-                icon.textContent = document.body.classList.contains('light-mode') ? '🌙' : '☀️';
-            }
-        }
+    <footer class="site-footer">
+        <a class="footer-name" href="#home">Chandan N. <span aria-hidden="true">↑</span></a>
+        <span>Software Engineer · Bengaluru, India</span>
+        <span>Made under a quiet sky.</span>
+    </footer>
 
-        // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
-            
-            // --- Event Delegation for Click Handlers ---
-            const terminalBody = document.getElementById('terminal');
-            if (terminalBody) {
-                terminalBody.addEventListener('click', function(e) {
-                    // Check if the clicked element or any of its parents is a .help-command
-                    const target = e.target.closest('.help-command'); 
-                    if (target) {
-                        e.preventDefault();
-                        const cmdName = target.getAttribute('data-cmd');
-                        if (cmdName) {
-                            executeCommand(cmdName);
-                        }
-                    }
-                    // Keep input focused
-                    const input = document.getElementById('userInput');
-                    if (input) input.focus();
-                });
-            }
-            // --- END FIX ---\
-            
-            // Theme toggle
-            const themeToggle = document.getElementById('themeToggle');
-            if (themeToggle) {
-                themeToggle.onclick = toggleTheme;
-            }
-            
-            // Handle enter key
-            const userInput = document.getElementById('userInput');
-            if (userInput) {
-                userInput.addEventListener('keypress', function(e) {
-                    if (e.key === 'Enter') {
-                        executeCommand(this.value);
-                    }
-                });
-            }
-
-            // Reveal the initial methods/menu when the typing animation ends
-            (function() {
-                function revealMenu() {
-                    const menu = document.getElementById('initial-menu');
-                    if (menu) {
-                        menu.style.display = 'block';
-                        const terminalBody = document.querySelector('.terminal-body');
-                        if (terminalBody) terminalBody.scrollTop = terminalBody.scrollHeight;
-                    }
-                }
-
-                const lastLine = document.querySelector('.line3');
-                if (lastLine && window.getComputedStyle(lastLine).animationName !== 'none') {
-                    lastLine.addEventListener('animationend', function(e) {
-                        if (e.animationName === 'typing3') revealMenu();
-                    });
-                    // safety fallback in case animationend doesn't fire
-                    setTimeout(revealMenu, 14000);
-                } else {
-                    // If the element isn't present yet, reveal after a short delay
-                    setTimeout(revealMenu, 14000);
-                }
-            })();
-        });
-    </script>
+    <script src="./vendor/gsap.min.js"></script>
+    <script src="./vendor/ScrollTrigger.min.js"></script>
+    <script type="module" src="./scene.js"></script>
 </body>
 </html>
